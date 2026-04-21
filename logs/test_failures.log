@@ -92,3 +92,352 @@ test_login.py:12: AssertionError
 current_url=http://localhost:5000/login
 screenshot=/Users/mohammedammar/Desktop/qa-project/logs/screenshots/test_login.py__test_login_success.png
 
+========================================================================
+FAILED  nodeid=test_create_candidate.py::test_create_candidate
+time_utc=2026-04-21T06:23:03.836256+00:00
+
+logged_in_driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="936f5a629cbd5faafe11732e06c25bf2")>
+
+    def test_create_candidate(logged_in_driver):
+        candidates = CandidatePage(logged_in_driver)
+        suffix = str(int(time.time()))
+>       candidates.create_candidate(
+            first_name="Auto",
+            last_name=f"Test{suffix}",
+            email=f"candidate_{suffix}@example.com",
+        )
+
+test_create_candidate.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages/candidate_page.py:70: in create_candidate
+    self.open_new_candidate_form()
+pages/candidate_page.py:39: in open_new_candidate_form
+    WebDriverWait(self.driver, self._TIMEOUT_S).until(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="936f5a629cbd5faafe11732e06c25bf2")>
+method = <function presence_of_element_located.<locals>._predicate at 0x106f03640>
+message = 'No first-name field at http://localhost:5000/candidates/new. Set CandidatePage.CREATE_CANDIDATE_PATH and FIRST_NAME in pages/candidate_page.py from Inspect.'
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Wait until the method returns a value that is not False.
+    
+        Calls the method provided with the driver as an argument until the
+        return value does not evaluate to ``False``.
+    
+        Parameters:
+        -----------
+        method: callable(WebDriver)
+            - A callable object that takes a WebDriver instance as an argument.
+    
+        message: str
+            - Optional message for :exc:`TimeoutException`
+    
+        Return:
+        -------
+        object: T
+            - The result of the last call to `method`
+    
+        Raises:
+        -------
+        TimeoutException
+            - If 'method' does not return a truthy value within the WebDriverWait
+            object's timeout
+    
+        Example:
+        --------
+        >>> from selenium.webdriver.common.by import By
+        >>> from selenium.webdriver.support.ui import WebDriverWait
+        >>> from selenium.webdriver.support import expected_conditions as EC
+    
+        # Wait until an element is visible on the page
+        >>> wait = WebDriverWait(driver, 10)
+        >>> element = wait.until(EC.visibility_of_element_located((By.ID, "exampleId")))
+        >>> print(element.text)
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: No first-name field at http://localhost:5000/candidates/new. Set CandidatePage.CREATE_CANDIDATE_PATH and FIRST_NAME in pages/candidate_page.py from Inspect.
+E       Stacktrace:
+E       0   chromedriver                        0x0000000104e9babc cxxbridge1$str$ptr + 3192864
+E       1   chromedriver                        0x0000000104e93a8c cxxbridge1$str$ptr + 3160048
+E       2   chromedriver                        0x000000010495f7c0 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 75348
+E       3   chromedriver                        0x00000001049a7464 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 369400
+E       4   chromedriver                        0x00000001049e7448 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 631516
+E       5   chromedriver                        0x000000010499ce50 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 326884
+E       6   chromedriver                        0x0000000104e59248 cxxbridge1$str$ptr + 2920364
+E       7   chromedriver                        0x0000000104e5ca28 cxxbridge1$str$ptr + 2934668
+E       8   chromedriver                        0x0000000104e3f1fc cxxbridge1$str$ptr + 2813792
+E       9   chromedriver                        0x0000000104e5d2a8 cxxbridge1$str$ptr + 2936844
+E       10  chromedriver                        0x0000000104e30024 cxxbridge1$str$ptr + 2751880
+E       11  chromedriver                        0x0000000104e82988 cxxbridge1$str$ptr + 3090156
+E       12  chromedriver                        0x0000000104e82b04 cxxbridge1$str$ptr + 3090536
+E       13  chromedriver                        0x0000000104e936e4 cxxbridge1$str$ptr + 3159112
+E       14  libsystem_pthread.dylib             0x0000000183433c58 _pthread_start + 136
+E       15  libsystem_pthread.dylib             0x000000018342ec1c thread_start + 8
+
+../../.pyenv/versions/3.10.10/lib/python3.10/site-packages/selenium/webdriver/support/wait.py:138: TimeoutException
+
+current_url=http://localhost:5000/candidates/add
+screenshot=/Users/mohammedammar/Desktop/qa-project/logs/screenshots/test_create_candidate.py__test_create_candidate.png
+
+========================================================================
+FAILED  nodeid=test_create_candidate.py::test_create_candidate
+time_utc=2026-04-21T06:29:40.815219+00:00
+
+logged_in_driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="f7c0afc1f161b615f0c8f410a14587d1")>
+
+    def test_create_candidate(logged_in_driver):
+        candidates = CandidatePage(logged_in_driver)
+        suffix = str(int(time.time()))
+>       candidates.create_candidate(
+            first_name="Auto",
+            last_name=f"Test{suffix}",
+            email=f"candidate_{suffix}@example.com",
+        )
+
+test_create_candidate.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages/candidate_page.py:74: in create_candidate
+    self.open_new_candidate_form()
+pages/candidate_page.py:43: in open_new_candidate_form
+    WebDriverWait(self.driver, self._TIMEOUT_S).until(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="f7c0afc1f161b615f0c8f410a14587d1")>
+method = <function presence_of_element_located.<locals>._predicate at 0x10b91f880>
+message = 'First name field not found after Add candidate. Update FIRST_NAME (and related) locators in pages/candidate_page.py from Inspect.'
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Wait until the method returns a value that is not False.
+    
+        Calls the method provided with the driver as an argument until the
+        return value does not evaluate to ``False``.
+    
+        Parameters:
+        -----------
+        method: callable(WebDriver)
+            - A callable object that takes a WebDriver instance as an argument.
+    
+        message: str
+            - Optional message for :exc:`TimeoutException`
+    
+        Return:
+        -------
+        object: T
+            - The result of the last call to `method`
+    
+        Raises:
+        -------
+        TimeoutException
+            - If 'method' does not return a truthy value within the WebDriverWait
+            object's timeout
+    
+        Example:
+        --------
+        >>> from selenium.webdriver.common.by import By
+        >>> from selenium.webdriver.support.ui import WebDriverWait
+        >>> from selenium.webdriver.support import expected_conditions as EC
+    
+        # Wait until an element is visible on the page
+        >>> wait = WebDriverWait(driver, 10)
+        >>> element = wait.until(EC.visibility_of_element_located((By.ID, "exampleId")))
+        >>> print(element.text)
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: First name field not found after Add candidate. Update FIRST_NAME (and related) locators in pages/candidate_page.py from Inspect.
+E       Stacktrace:
+E       0   chromedriver                        0x000000010274fabc cxxbridge1$str$ptr + 3192864
+E       1   chromedriver                        0x0000000102747a8c cxxbridge1$str$ptr + 3160048
+E       2   chromedriver                        0x00000001022137c0 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 75348
+E       3   chromedriver                        0x000000010225b464 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 369400
+E       4   chromedriver                        0x000000010229b448 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 631516
+E       5   chromedriver                        0x0000000102250e50 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 326884
+E       6   chromedriver                        0x000000010270d248 cxxbridge1$str$ptr + 2920364
+E       7   chromedriver                        0x0000000102710a28 cxxbridge1$str$ptr + 2934668
+E       8   chromedriver                        0x00000001026f31fc cxxbridge1$str$ptr + 2813792
+E       9   chromedriver                        0x00000001027112a8 cxxbridge1$str$ptr + 2936844
+E       10  chromedriver                        0x00000001026e4024 cxxbridge1$str$ptr + 2751880
+E       11  chromedriver                        0x0000000102736988 cxxbridge1$str$ptr + 3090156
+E       12  chromedriver                        0x0000000102736b04 cxxbridge1$str$ptr + 3090536
+E       13  chromedriver                        0x00000001027476e4 cxxbridge1$str$ptr + 3159112
+E       14  libsystem_pthread.dylib             0x0000000183433c58 _pthread_start + 136
+E       15  libsystem_pthread.dylib             0x000000018342ec1c thread_start + 8
+
+../../.pyenv/versions/3.10.10/lib/python3.10/site-packages/selenium/webdriver/support/wait.py:138: TimeoutException
+
+current_url=http://localhost:5000/candidates/add
+screenshot=/Users/mohammedammar/Desktop/qa-project/logs/screenshots/test_create_candidate.py__test_create_candidate.png
+
+========================================================================
+FAILED  nodeid=test_create_candidate.py::test_create_candidate
+time_utc=2026-04-21T06:35:59.340572+00:00
+
+logged_in_driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="d8a7f491c9a7d0d46003e983b5c13a01")>
+
+    def test_create_candidate(logged_in_driver):
+        candidates = CandidatePage(logged_in_driver)
+        suffix = str(int(time.time()))
+>       candidates.create_candidate(
+            first_name="Auto",
+            last_name=f"Test{suffix}",
+            email=f"candidate_{suffix}@example.com",
+        )
+
+test_create_candidate.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages/candidate_page.py:87: in create_candidate
+    self.enter_email(email)
+pages/candidate_page.py:72: in enter_email
+    el = self.driver.find_element(*self.EMAIL)
+../../.pyenv/versions/3.10.10/lib/python3.10/site-packages/selenium/webdriver/remote/webdriver.py:926: in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+../../.pyenv/versions/3.10.10/lib/python3.10/site-packages/selenium/webdriver/remote/webdriver.py:458: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x107319b40>
+response = {'status': 404, 'value': '{"value":{"error":"no such element","message":"no such element: Unable to locate element: {\...000183433c58 _pthread_start + 136\\n15  libsystem_pthread.dylib             0x000000018342ec1c thread_start + 8\\n"}}'}
+
+    def check_response(self, response: dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                try:
+                    value = json.loads(value_json)
+                    if isinstance(value, dict):
+                        if len(value) == 1:
+                            value = value["value"]
+                        status = value.get("error", None)
+                        if not status:
+                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                            message = value.get("value") or value.get("message")
+                            if not isinstance(message, str):
+                                value = message
+                                message = message.get("message")
+                        else:
+                            message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"xpath","selector":"//*[@id="main-content-wrapper-id"]/div/div[1]/div/div/div[1]/div/div[1]/ul/li[1]/div/div[3]/input"}
+E         (Session info: chrome=147.0.7727.101); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+E       Stacktrace:
+E       0   chromedriver                        0x0000000104593abc cxxbridge1$str$ptr + 3192864
+E       1   chromedriver                        0x000000010458ba8c cxxbridge1$str$ptr + 3160048
+E       2   chromedriver                        0x00000001040577c0 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 75348
+E       3   chromedriver                        0x000000010409f464 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 369400
+E       4   chromedriver                        0x00000001040df448 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 631516
+E       5   chromedriver                        0x0000000104094e50 _RNvCs10ygTOo3JCa_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 326884
+E       6   chromedriver                        0x0000000104551248 cxxbridge1$str$ptr + 2920364
+E       7   chromedriver                        0x0000000104554a28 cxxbridge1$str$ptr + 2934668
+E       8   chromedriver                        0x00000001045371fc cxxbridge1$str$ptr + 2813792
+E       9   chromedriver                        0x00000001045552a8 cxxbridge1$str$ptr + 2936844
+E       10  chromedriver                        0x0000000104528024 cxxbridge1$str$ptr + 2751880
+E       11  chromedriver                        0x000000010457a988 cxxbridge1$str$ptr + 3090156
+E       12  chromedriver                        0x000000010457ab04 cxxbridge1$str$ptr + 3090536
+E       13  chromedriver                        0x000000010458b6e4 cxxbridge1$str$ptr + 3159112
+E       14  libsystem_pthread.dylib             0x0000000183433c58 _pthread_start + 136
+E       15  libsystem_pthread.dylib             0x000000018342ec1c thread_start + 8
+
+../../.pyenv/versions/3.10.10/lib/python3.10/site-packages/selenium/webdriver/remote/errorhandler.py:232: NoSuchElementException
+
+current_url=http://localhost:5000/candidates/add
+screenshot=/Users/mohammedammar/Desktop/qa-project/logs/screenshots/test_create_candidate.py__test_create_candidate.png
+
