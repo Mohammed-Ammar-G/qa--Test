@@ -7,7 +7,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 
 class LoginPage:
-    """Login flow for http://localhost:5000/candidate — adjust SIGN_IN and is_logged_in() if needed."""
+    """Login flow for http://localhost:5000/candidate — set the data-testid keys to match your UI."""
 
     URL = "http://localhost:5000/candidate"
     _TIMEOUT_S = 10
@@ -21,15 +21,15 @@ class LoginPage:
 
     EMAIL_INPUT = (
         By.XPATH,
-        '//*[@id="root"]/div/div/main/div/div[1]/section/form/div[1]/div[1]/div/div/input',
+        '//*[@data-testid="login-email"]',
     )
     PASSWORD_INPUT = (
         By.XPATH,
-        '//*[@id="root"]/div/div/main/div/div[1]/section/form/div[1]/div[2]/div/div/input',
+        '//*[@data-testid="login-password"]',
     )
     FORM_SIGN_IN = (
         By.XPATH,
-        '//*[@id="root"]/div/div/main/div/div[1]/section/form/div[2]/button',
+        '//*[@data-testid="login-sign-in-button"]',
     )
 
     # Optional multi-login / session warning (short wait; no-op if absent). Tweak xpath to your DOM.
