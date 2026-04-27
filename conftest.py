@@ -7,6 +7,8 @@ from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 
+from pages.login_page import LoginPage
+
 _LOG_DIR = Path(__file__).resolve().parent / "logs"
 _FAILURE_LOG = _LOG_DIR / "test_failures.log"
 _SCREENSHOT_DIR = _LOG_DIR / "screenshots"
@@ -69,3 +71,15 @@ def driver():
             # Pytest captures stdin by default → OSError unless you run `pytest -s`.
             pass
     driver.quit()
+
+
+@pytest.fixture
+def logged_in_driver(driver):
+    """Log in once, yield same browser for tests that need auth."""
+    login = LoginPage(driver)
+    login.open()
+    login.enter_username(os.environ.get("TEST_LOGIN_USER", "ammar@recruiterflow.com"))
+    login.enter_password(os.environ.get("TEST_LOGIN_PASSWORD", "Ammar103#"))
+    login.click_login()
+    assert login.is_logged_in(), "Login must succeed before creating a candidate"
+    yield driver
